@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-20",
+  "checked_at": "2026-12-01",
   "baseline_sha": "a14ebf9c268bea5cb01de962edfb98b8df94652a",
   "pull_requests": [
     {
@@ -161,12 +161,16 @@
     14
   ],
   "last_task": {
-    "id": "Q016-v2",
-    "status": "LOCAL_MEMORY_FIX_TESTED_NOT_DEPLOYED",
-    "observed_deployed_sha": "0085c96351bc82ac947f5e1ba811698103ce21e2",
-    "railway_root_cause": "UNCONFIRMED",
-    "local_tests_passed": 76,
-    "local_sql_skipped": 15
+    "id": "Q017-v1",
+    "status": "PUBLISHED_DRAFT_PR48_CI_PENDING",
+    "code_sha": "fab03298996eb518533c0986067c39911cb3991e",
+    "observed_deployed_sha": "6734e019cc227249fe7503b4376447b8fda5c868",
+    "worker_status": "CRASHED",
+    "local_tests_passed": 64,
+    "local_sql_skipped": 9,
+    "publication": "OWNER_APPROVED_PUBLIC_PR",
+    "pglite_sql_smoke": "PASS_PG19_WASM_NOT_SERVER16_18",
+    "pr": 48
   },
   "task_history": [
     {

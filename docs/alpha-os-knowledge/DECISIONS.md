@@ -160,3 +160,9 @@ separate signed10/30 factors; numerical terminal price forecast; immutable archi
 core10 display; interpretation; weekly mature scoring/error analysis and learning.
 Per-position failure must not stop others. Expert priors are hypotheses, not trained
 weights. Entire pipeline configured; first actual delivery/issuance still unverified.
+
+## 2026-12-01 — Q017
+
+Owner approved rewriting storage. Engineering proposal in local code uses seven-day retention of unneeded raw snapshots and preserves pending forecast dependencies. Seven days and70/85 thresholds are implementation choices, not a separately recorded owner decision. Publishing to a public repository and live cleanup are not performed.
+
+2026-12-01 owner explicitly approved publishing the prepared storage branch to the public Analytical-Engine repository. This does not authorize merge/deployment or live cleanup.

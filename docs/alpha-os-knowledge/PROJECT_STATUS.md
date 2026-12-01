@@ -591,3 +591,11 @@ First actual price118 issue and real source consumption remain unverified.
 ## 2026-11-21 — Alpha Full Price incident
 
 Research worker crashed after baseline and risk export. Local memory mitigation tested. Railway root cause and first price release remain unverified. [Investigation](research/Q016-v2.md).
+
+## 2026-12-01 — Q017 storage checkpoint
+
+Local implementation `fab03298996eb518533c0986067c39911cb3991e`, base `6734e019cc227249fe7503b4376447b8fda5c868`. Worker read-back CRASHED, staged NULL. No live cleanup or deployment. Targeted62 passed/9 SQL skipped. Public GitHub publication blocked by automatic review pending owner approval. See [Q017-v1](research/Q017-v1.md).
+
+Q017 final local checkpoint:64 passed/9 SQL skipped, PGlite SQL smoke PASS. Follow-up code `fab03298996eb518533c0986067c39911cb3991e`. No publication or deployment.
+
+Q017 publication update: owner approved public publication. Draft [PR48](https://github.com/volk468-max/Analytical-Engine/pull/48), code `fab03298996eb518533c0986067c39911cb3991e`. Server CI pending; no deployment.

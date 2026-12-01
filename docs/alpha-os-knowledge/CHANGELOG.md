@@ -532,3 +532,9 @@ additive immutableSQL012 forecasts/outcomes, weekly metrics and source provenanc
 six-schema backup coverage. Prior model histories and516CSV preserved.
 
 2026-11-21: Added PRICE memory checkpoints, per-symbol archiving and bounded training allocations. See [Q016-v2](research/Q016-v2.md).
+
+- 2026-12-01 | Q017-v1 | Codex | fact/status/recommendation | Bounded gzip payload archive and protected operational retention implemented locally at `fab03298996eb518533c0986067c39911cb3991e`, base `6734e019cc227249fe7503b4376447b8fda5c868`; report, catalogue, status and next steps updated.62 passed/9 SQL skipped; no live data changes, no deployment, public publication blocked. Older reports and immutable records preserved.
+
+- 2026-12-01 | Q017-v1-checkpoint2 | Codex | fact/status | Final targeted64 passed/9 skipped and PostgreSQL19 WASM SQL smoke pass; measured-volume headroom required for apply-compaction. Follow-up source `fab03298996eb518533c0986067c39911cb3991e`; PostgreSQL16/18 CI and publication remain pending.
+
+- 2026-12-01 | Q017-publication | Codex | owner-decision/status | Owner approved public publication, draft PR48 created. Published source `fab03298996eb518533c0986067c39911cb3991e`; previous publication block resolved, deployment unchanged.
