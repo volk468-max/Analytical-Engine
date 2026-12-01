@@ -531,3 +531,9 @@ See [Q015](research/Q015-v1.md) and [report](../../reports/alpha-full-v1/README.
 supersedes Q015 product scope, preserves auxiliary risk/history.
 
 [Q016-v2](research/Q016-v2.md) documents the crash investigation and synthetic memory comparison.
+
+## Q017 — bounded raw payload storage
+
+[Q017-v1](research/Q017-v1.md): gzip, compatible reader, protected seven-day retention and bounded compaction. Local code only, PostgreSQL integration and public-repository publication pending.
+
+Q017 publication checkpoint: [draft PR48](https://github.com/volk468-max/Analytical-Engine/pull/48), server CI pending.

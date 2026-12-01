@@ -751,6 +751,13 @@
       "branch": "research/alpha-full-price-v1",
       "card": "research/Q016-v1.md",
       "classification": "IMPLEMENTED_TESTED_PUBLICATION_DEPLOYMENT_PENDING"
+    },
+    {
+      "id": "Q017-v1",
+      "title": "Bounded licensed payload storage",
+      "branch": "fix/alpha-bounded-payload-storage",
+      "card": "research/Q017-v1.md",
+      "classification": "PUBLISHED_DRAFT_PR48_CI_PENDING"
     }
   ]
 }

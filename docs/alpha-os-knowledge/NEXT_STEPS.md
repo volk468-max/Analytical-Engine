@@ -525,3 +525,9 @@ retain baseline516. No historical context reconstruction. Score mature10/30 resu
 weekly, then evaluate proposed weight changes out of sample; no accuracy promises.
 
 For the next research release, verify the Railway termination reason if available, track peak memory and elapsed collection time, then confirm the normal PRICE export and input provenance. See [Q016-v2](research/Q016-v2.md).
+
+## Q017 next steps
+
+Obtain explicit permission before publishing the local storage branch to the public repository. Run disposable PostgreSQL16/18 migration, permission and retention checks. Recover database WAL headroom before any live compaction. Review dry-run byte savings and unresolved anchor protections, then separately authorize deployment/maintenance. Wire real volume telemetry before claiming automated70/85 enforcement. Per-bar normalized history is a separate follow-up.
+
+Q017 publication approval received and draft PR48 opened. Next: review actual PostgreSQL16/18 CI, resolve any new storage failures, then decide separately on deployment and database recovery.
