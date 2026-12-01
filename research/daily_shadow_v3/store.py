@@ -1,5 +1,5 @@
 """Separate licensed payload plane. No raw OHLC enters the append-only journal."""
-import json,uuid,hashlib
+import json,uuid,hashlib,gzip
 from pathlib import Path
 from cryptography.fernet import Fernet
 from research.daily_shadow.core import canonical
@@ -19,11 +19,13 @@ class ResearchStore:
             if c.execute("select exists(select 1 from alpha_research_v3.lifecycle where contract_id=%s and action='OFFBOARD_REQUESTED')",(cid,)).fetchone()[0]:body['revoked']=True
         return Permit(**body)
     def payload(self,cid,snapshot,expires):
-        encrypted=self.cipher.encrypt(canonical(snapshot.private_payload()).encode())
+        # Compress before authenticated encryption; old ciphertext remains readable.
+        encrypted=self.cipher.encrypt(gzip.compress(canonical(snapshot.private_payload()).encode(),mtime=0))
         with self.connect() as c:return c.execute('select alpha_research_v3.save_payload(%s,%s,%s,%s,%s)',(uuid.uuid4(),cid,encrypted,expires,snapshot.revision)).fetchone()[0]
     def private(self,ref):
         with self.connect() as c:encrypted=c.execute('select alpha_research_v3.load_payload(%s)',(ref,)).fetchone()[0]
-        return json.loads(self.cipher.decrypt(encrypted))
+        raw=self.cipher.decrypt(encrypted)
+        return json.loads(gzip.decompress(raw) if raw.startswith(b'\x1f\x8b') else raw)
     @staticmethod
     def append(c,kind,key,body):
         return c.execute('select alpha_research_v3.append(%s,%s,%s,%s)',(uuid.uuid4(),kind,key,canonical(body))).fetchone()[0]
@@ -34,6 +36,7 @@ class ResearchStore:
         ids=[]
         with self.connect() as c:
             c.execute('select pg_advisory_xact_lock(280003)')
+            c.execute('select pg_advisory_xact_lock_shared(280014)')
             mids={(m['name'],m['version']):LegacyStore.append(c,'model',m['name']+':'+m['version'],m) for m in models}
             for row in rows:
                 b=dict(row);b.update(contract_id=str(cid),model_id=str(mids[(b.pop('model_name'),b.pop('model_version'))]),run_mode=run_mode,anchor_ref=str(anchor_ref) if anchor_ref else None,source_fixture=snapshot.fixture,source_revision=snapshot.revision)
@@ -46,7 +49,9 @@ class ResearchStore:
     def outcome(self,key,body):
         with self.connect() as c:return self.append(c,'OUTCOME',key,body)
     def correction(self,key,forecast_id,ref,snapshot):
-        with self.connect() as c:return self.append(c,'CORRECTION',key,dict(forecast_id=str(forecast_id),replacement_payload_ref=str(ref),source_revision=snapshot.revision,observed_at=snapshot.retrieved_at,reason='SOURCE_REVISION_FORECAST_UNCHANGED'))
+        with self.connect() as c:
+            c.execute('select pg_advisory_xact_lock_shared(280014)')
+            return self.append(c,'CORRECTION',key,dict(forecast_id=str(forecast_id),replacement_payload_ref=str(ref),source_revision=snapshot.revision,observed_at=snapshot.retrieved_at,reason='SOURCE_REVISION_FORECAST_UNCHANGED'))
     def offboard(self,cid,receipt='SYNTHETIC_OFFBOARD_REQUEST'):
         with self.connect() as c:return c.execute('select alpha_research_v3.offboard(%s,%s)',(cid,receipt)).fetchone()[0]
     def expire(self):

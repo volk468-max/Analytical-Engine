@@ -58,7 +58,7 @@ jobs:
         run: |
           python -m research.daily_shadow_live.setup_fixture_db
       - name: Alpha Full synthetic forecasts, pooled learning and immutable SQL archive
-        run: python -m pytest research/daily_shadow_live/test_alpha_full.py research/daily_shadow_live/test_alpha_full_price.py -q
+        run: python -m pytest research/daily_shadow_live/test_alpha_full.py research/daily_shadow_live/test_alpha_full_price.py research/daily_shadow_live/test_payload_storage.py -q
       - name: Offline fixtures and actual PostgreSQL permission/concurrency checks
         run: python -m unittest research.daily_shadow.test_core research.daily_shadow.test_postgres research.daily_shadow.test_reporting research.daily_shadow.test_preparation -v
       - name: Research mode, legal gates and TTL tests
